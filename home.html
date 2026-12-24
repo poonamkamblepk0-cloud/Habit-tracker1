@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker - Home</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #1e293b;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 65px 8%;
+    border-radius: 0 0 35px 35px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: white;
+    color: #2563eb;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 35px 8%;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.card h1 {
+    font-size: 32px;
+    margin-top: 12px;
+    color: #2563eb;
+}
+
+.habit-section {
+    margin-top: 40px;
+}
+
+.habit {
+    background: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+footer {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 HabitTrack</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="tracker.html">My Habits</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Build Better Habits, <br>Build a Better You!</h1>
+
+    <p>
+        Track your daily habits, stay consistent
+        and achieve your goals.
+    </p>
+
+    <a href="tracker.html" class="btn">
+        Get Started →
+    </a>
+</section>
+
+<div class="container">
+
+    <h2 class="section-title">📊 Your Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Habits</h3>
+            <h1>05</h1>
+        </div>
+
+        <div class="card">
+            <h3>Completed Today</h3>
+            <h1>03</h1>
+        </div>
+
+        <div class="card">
+            <h3>Daily Progress</h3>
+            <h1>60%</h1>
+        </div>
+
+        <div class="card">
+            <h3>Current Streak 🔥</h3>
+            <h1>07 Days</h1>
+        </div>
+
+    </div>
+
+    <div class="habit-section">
+
+        <h2 class="section-title">✨ Today's Habits</h2>
+
+        <div class="habit">
+            <span>💧 Drink 8 Glasses of Water</span>
+            <span class="status">✓ Done</span>
+        </div>
+
+        <div class="habit">
+            <span>📚 Read 20 Minutes</span>
+            <span class="status">✓ Done</span>
+        </div>
+
+        <div class="habit">
+            <span>🏃 Morning Exercise</span>
+            <span class="status">✓ Done</span>
+        </div>
+
+        <div class="habit">
+            <span>🧘 Meditation</span>
+            <span style="color:#f59e0b;">Pending</span>
+        </div>
+
+        <div class="habit">
+            <span>😴 Sleep 8 Hours</span>
+            <span style="color:#f59e0b;">Pending</span>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 HabitTrack | Make Every Day Count 🌱</p>
+</footer>
+
+</body>
+</html>
