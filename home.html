@@ -4,140 +4,468 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habit Tracker - Home</title>
+<title>HabitFlow - Build Better Habits</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #7057D9;
+    --dark: #272044;
+    --light: #F5F3FF;
+    --purple: #A78BFA;
+    --white: #ffffff;
+    --text: #77748B;
 }
 
 body {
-    background: #f4f7fc;
-    color: #1e293b;
+    background: #F8F7FC;
+    color: var(--dark);
 }
 
-header {
-    background: #2563eb;
-    color: white;
-    padding: 20px 8%;
+/* NAVBAR */
+
+.navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 2px 15px #29204b0a;
 }
 
-header h2 {
+.logo {
     font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
+.logo span {
+    color: var(--dark);
 }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #625F75;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
 
 .hero {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: white;
-    padding: 65px 8%;
-    border-radius: 0 0 35px 35px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg,#F5F2FF,#FFFFFF);
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #EAE4FF;
+    color: #7057D9;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .hero h1 {
-    font-size: 38px;
-    margin-bottom: 15px;
+    font-size: 48px;
+    line-height: 1.25;
+    margin: 25px 0 18px;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
 }
 
 .hero p {
-    font-size: 17px;
+    color: var(--text);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 510px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #5540B5;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #D8D1EF;
+    padding: 14px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* HERO DASHBOARD */
+
+.hero-image {
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px #5540b51a;
+    position: relative;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 25px;
 }
 
-.btn {
-    display: inline-block;
-    padding: 13px 25px;
-    background: white;
-    color: #2563eb;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
+.dash-header h3 {
+    font-size: 18px;
 }
 
-.container {
-    padding: 35px 8%;
+.dash-header span {
+    color: var(--text);
+    font-size: 12px;
 }
 
-.section-title {
-    margin-bottom: 20px;
-    font-size: 24px;
+.circle-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 15px 0 25px;
 }
 
-.cards {
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #7057D9 75%,
+        #EAE5FA 75%
+    );
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    place-items: center;
+}
+
+.circle-inner {
+    background: white;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.circle-info h3 {
+    font-size: 23px;
+}
+
+.circle-info p {
+    font-size: 12px;
+}
+
+.mini-habit {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px;
+    background: #F8F7FC;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.done {
+    color: #16A36A;
+    font-weight: 600;
+}
+
+/* COMMON */
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: var(--dark);
+}
+
+.section-heading p {
+    color: var(--text);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #29204b08;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #7057D91A;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #F0EBFF;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.feature-card h3 {
+    margin: 20px 0 10px;
+    font-size: 17px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+/* STATISTICS */
+
+.stats-section {
+    background: white;
+    padding: 45px 8%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
     gap: 20px;
 }
 
-.card {
+.stat h2 {
+    color: var(--primary);
+    font-size: 34px;
+}
+
+.stat p {
+    color: var(--text);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* HABITS */
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.habit-card {
     background: white;
     padding: 25px;
     border-radius: 15px;
-    box-shadow: 0 4px 15px #00000008;
+    border: 1px solid #F0EDF7;
+    transition: .3s;
 }
 
-.card h3 {
-    color: #64748b;
-    font-size: 15px;
+.habit-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-5px);
 }
 
-.card h1 {
+.habit-icon {
     font-size: 32px;
-    margin-top: 12px;
-    color: #2563eb;
 }
 
-.habit-section {
-    margin-top: 40px;
+.habit-card h3 {
+    margin: 15px 0 8px;
+    font-size: 16px;
 }
 
-.habit {
+.habit-card p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* CTA */
+
+.cta {
+    margin: 20px 8% 70px;
+    padding: 55px 25px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(120deg,#7057D9,#9B7AF0);
+    color: white;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    font-size: 14px;
+    color: #F0EBFF;
+    margin-bottom: 25px;
+}
+
+.cta a {
+    display: inline-block;
     background: white;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 9px;
+    font-weight: 600;
 }
 
-.status {
-    color: #16a34a;
-    font-weight: bold;
-}
+/* FOOTER */
 
 footer {
-    background: #1e293b;
+    background: #272044;
+    padding: 30px 8%;
     color: white;
     text-align: center;
-    padding: 22px;
-    margin-top: 40px;
+}
+
+footer p {
+    color: #B8B2D0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        max-width: 550px;
+    }
+
+    .features, .habit-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
 }
 
 @media(max-width:600px) {
-    header {
+    .navbar {
         flex-direction: column;
-        gap: 15px;
+        gap: 18px;
     }
 
-    nav a {
-        margin: 0 7px;
-        font-size: 14px;
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        display: none;
     }
 
     .hero h1 {
-        font-size: 29px;
+        font-size: 35px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .features, .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .circle-area {
+        gap: 15px;
+    }
+
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .circle-inner {
+        width: 78px;
+        height: 78px;
+        font-size: 19px;
     }
 }
 </style>
@@ -145,93 +473,256 @@ footer {
 
 <body>
 
-<header>
-    <h2>🌱 HabitTrack</h2>
+<!-- NAVBAR -->
 
-    <nav>
-        <a href="#">Home</a>
+<header class="navbar">
+
+    <div class="logo">Habit<span>Flow.</span></div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
         <a href="tracker.html">My Habits</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
     </nav>
+
+    <a href="tracker.html" class="nav-btn">Get Started →</a>
+
 </header>
 
+
+<!-- HERO -->
+
 <section class="hero">
-    <h1>Build Better Habits, <br>Build a Better You!</h1>
 
-    <p>
-        Track your daily habits, stay consistent
-        and achieve your goals.
-    </p>
+    <div>
 
-    <a href="tracker.html" class="btn">
-        Get Started →
-    </a>
+        <span class="hero-tag">
+            ✦ BUILD YOUR BEST VERSION
+        </span>
+
+        <h1>
+            Make Every Day
+            <span>Count.</span>
+        </h1>
+
+        <p>
+            Transform your everyday routine into meaningful
+            progress. Track your habits, stay consistent,
+            and achieve the goals that matter to you.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="tracker.html" class="primary-btn">
+                Start Tracking →
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore More
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <div class="hero-image">
+
+        <div class="dash-header">
+            <div>
+                <h3>Daily Overview</h3>
+                <span>Your progress today ✨</span>
+            </div>
+            <span>📅 Today</span>
+        </div>
+
+        <div class="circle-area">
+
+            <div class="circle">
+                <div class="circle-inner">75%</div>
+            </div>
+
+            <div class="circle-info">
+                <h3>Great Work!</h3>
+                <p>Keep moving forward.</p>
+            </div>
+
+        </div>
+
+        <div class="mini-habit">
+            <span>💧 Drink Water</span>
+            <span class="done">✓ Done</span>
+        </div>
+
+        <div class="mini-habit">
+            <span>📚 Reading</span>
+            <span class="done">✓ Done</span>
+        </div>
+
+        <div class="mini-habit">
+            <span>🏃 Exercise</span>
+            <span class="done">✓ Done</span>
+        </div>
+
+        <div class="mini-habit">
+            <span>🧘 Meditation</span>
+            <span>Pending</span>
+        </div>
+
+    </div>
+
 </section>
 
-<div class="container">
 
-    <h2 class="section-title">📊 Your Dashboard</h2>
+<!-- STATISTICS -->
 
-    <div class="cards">
+<section class="stats-section">
 
-        <div class="card">
-            <h3>Total Habits</h3>
-            <h1>05</h1>
+    <div class="stats">
+
+        <div class="stat">
+            <h2>500+</h2>
+            <p>Daily Goals</p>
         </div>
 
-        <div class="card">
-            <h3>Completed Today</h3>
-            <h1>03</h1>
+        <div class="stat">
+            <h2>85%</h2>
+            <p>Consistency</p>
         </div>
 
-        <div class="card">
-            <h3>Daily Progress</h3>
-            <h1>60%</h1>
+        <div class="stat">
+            <h2>30+</h2>
+            <p>Habit Ideas</p>
         </div>
 
-        <div class="card">
-            <h3>Current Streak 🔥</h3>
-            <h1>07 Days</h1>
-        </div>
-
-    </div>
-
-    <div class="habit-section">
-
-        <h2 class="section-title">✨ Today's Habits</h2>
-
-        <div class="habit">
-            <span>💧 Drink 8 Glasses of Water</span>
-            <span class="status">✓ Done</span>
-        </div>
-
-        <div class="habit">
-            <span>📚 Read 20 Minutes</span>
-            <span class="status">✓ Done</span>
-        </div>
-
-        <div class="habit">
-            <span>🏃 Morning Exercise</span>
-            <span class="status">✓ Done</span>
-        </div>
-
-        <div class="habit">
-            <span>🧘 Meditation</span>
-            <span style="color:#f59e0b;">Pending</span>
-        </div>
-
-        <div class="habit">
-            <span>😴 Sleep 8 Hours</span>
-            <span style="color:#f59e0b;">Pending</span>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Personal Growth</p>
         </div>
 
     </div>
 
-</div>
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+    <div class="section-heading">
+        <h2>Everything You Need to Grow</h2>
+        <p>Simple tools to create a better daily routine.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Set Your Goals</h3>
+            <p>Create personal habits and build a routine
+            that matches your lifestyle.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Progress</h3>
+            <p>Monitor your daily performance and
+            see how far you have progressed.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>Build Streaks</h3>
+            <p>Stay consistent and make positive habits
+            part of your everyday life.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HABIT IDEAS -->
+
+<section class="section" style="background:#F0EDFA;">
+
+    <div class="section-heading">
+        <h2>Start With Good Habits</h2>
+        <p>Small actions create extraordinary results.</p>
+    </div>
+
+    <div class="habit-grid">
+
+        <div class="habit-card">
+            <div class="habit-icon">💧</div>
+            <h3>Drink More Water</h3>
+            <p>Stay hydrated and maintain a healthy lifestyle.</p>
+        </div>
+
+        <div class="habit-card">
+            <div class="habit-icon">📚</div>
+            <h3>Read Every Day</h3>
+            <p>Spend time learning something new every day.</p>
+        </div>
+
+        <div class="habit-card">
+            <div class="habit-icon">🏃</div>
+            <h3>Daily Exercise</h3>
+            <p>Improve your fitness with regular activity.</p>
+        </div>
+
+        <div class="habit-card">
+            <div class="habit-icon">🧘</div>
+            <h3>Meditation</h3>
+            <p>Take time to relax your mind and stay focused.</p>
+        </div>
+
+        <div class="habit-card">
+            <div class="habit-icon">✍️</div>
+            <h3>Write a Journal</h3>
+            <p>Reflect on your thoughts and daily experiences.</p>
+        </div>
+
+        <div class="habit-card">
+            <div class="habit-icon">😴</div>
+            <h3>Sleep on Time</h3>
+            <p>Build a healthy sleeping routine.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>Your Journey Starts Today!</h2>
+
+    <p>
+        Don't wait for the perfect moment.
+        Start building better habits today.
+    </p>
+
+    <a href="tracker.html">Create Your Daily Routine →</a>
+
+</section>
+
+
+<!-- FOOTER -->
 
 <footer>
-    <p>© 2026 HabitTrack | Make Every Day Count 🌱</p>
+
+    <h2>HabitFlow.</h2>
+
+    <p>Build Better Habits. Build a Better Life.</p>
+
+    <p>© 2026 HabitFlow. All Rights Reserved.</p>
+
 </footer>
 
 </body>
